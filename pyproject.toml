@@ -1,0 +1,11 @@
+[project]
+name = "morocco-macro-intelligence"
+version = "0.1.0"
+description = "ELT pipeline on Moroccan macroeconomic indicators (CPI, PPI, IPI, foreign trade): scraping, DuckDB, dbt, Dagster, Dash"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

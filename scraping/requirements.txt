@@ -1,0 +1,10 @@
+# Dependances runtime du composant scraping (IPPI, IPC, IPI, ICE)
+# Scraping HTTP + parsing de bulletins
+requests==2.34.2
+beautifulsoup4==4.15.0
+python-docx==1.2.0
+pdfplumber==0.11.10
+# Traitement tabulaire (ICE) + chargement DuckDB
+pandas==3.0.3
+openpyxl==3.1.5
+duckdb==1.5.4

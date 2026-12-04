@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_ippi
+    description: "IPPI nettoye et type. Maille mois x secteur, fidele a la source."
+    columns:
+      - name: mois
+        description: "Premier jour du mois de publication."
+        tests:
+          - not_null
+      - name: code_secteur
+        description: "Code du secteur industriel. Cle fiable (les libelles varient)."
+        tests:
+          - not_null
+      - name: indice
+        description: "Indice des prix, asterisque provisoire retire, en decimal."
+        tests:
+          - not_null
+
+  - name: int_ippi_mensuel
+    description: "Serie temporelle IPPI mensuelle (section C, proxy provisoire de l'IPPI global)."
+    columns:
+      - name: mois
+        description: "Premier jour du mois. Une seule ligne par mois."
+        tests:
+          - unique
+          - not_null
+      - name: indice_ippi
+        description: "Indice IPPI du mois."
+        tests:
+          - not_null
+  - name: stg_ice
+    description: "Couche de preparation (staging) pour l'indicateur ICE. Nettoie et type les colonnes brutes de raw_ice, decompose la periode en annee/trimestre, et calcule la variation trimestrielle de l'indice (absente du fichier source HCP)."
+    columns:
+      - name: annee
+        description: "Annee de la periode, extraite de periode_label (ex: 2020)"
+        tests:
+          - not_null
+      - name: trimestre
+        description: "Trimestre de la periode (1 a 4), extrait de periode_label"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4]
+      - name: periode_label
+        description: "Periode au format brut d'origine (ex: 2020T1), conservee pour tracabilite"
+        tests:
+          - not_null
+      - name: flux
+        description: "Sens du flux commercial"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['exportation', 'importation']
+      - name: type_indice
+        description: "Type d'indice (actuellement toujours valeur_unitaire)"
+      - name: groupement
+        description: "Categorie de produits concernee par l'indice"
+        tests:
+          - not_null
+      - name: indice
+        description: "Valeur de l'indice, castee en decimal(10,2) depuis le texte brut"
+        tests:
+          - not_null
+      - name: variation
+        description: "Variation en pourcentage de l'indice par rapport au trimestre precedent (meme flux, meme groupement). NULL pour la toute premiere periode de chaque serie."

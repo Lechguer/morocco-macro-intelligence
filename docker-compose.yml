@@ -1,0 +1,35 @@
+# Pipeline complet en une commande : docker compose up --build
+# scraping -> dbt build -> app web (http://localhost:8050).
+# Les trois services partagent ./data, ou vit la base DuckDB.
+
+name: morocco-macro-intelligence
+
+services:
+  scraping:
+    build: .
+    command: ["-m", "scraping.run"]
+    volumes:
+      - ./data:/app/data
+
+  dbt:
+    build:
+      context: .
+      dockerfile: dbt/hcp/Dockerfile
+    command: ["build"]
+    volumes:
+      - ./data:/data
+    depends_on:
+      scraping:
+        condition: service_completed_successfully
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    ports:
+      - "8050:8050"
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      dbt:
+        condition: service_completed_successfully

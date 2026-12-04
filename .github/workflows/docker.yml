@@ -1,0 +1,63 @@
+name: build-images
+
+# CI de la plateforme HCP.
+# Construit les images et verifie qu'elles demarrent, sans traitement reel.
+# Job web a ajouter apres resolution du conflit COPY data/ vs .dockerignore.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Installer les dependances
+        run: pip install -r scraping/requirements.txt pytest
+      - name: Lancer les tests des parseurs
+        run: pytest -q
+
+  scraping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+      - name: Construire l image scraping
+        run: docker build -t mmi-scraping:ci .
+      - name: Verifier les dependances
+        run: docker run --rm mmi-scraping:ci -c "import requests, bs4, docx, pdfplumber, pandas, openpyxl, duckdb"
+      - name: Verifier que le composant demarre (dry-run)
+        run: docker run --rm mmi-scraping:ci -m scraping.run --dry-run
+      - name: Afficher la taille de l image
+        run: docker images mmi-scraping:ci
+
+  dbt:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+      - name: Construire l image dbt
+        run: docker build -t mmi-dbt:ci -f dbt/hcp/Dockerfile .
+      - name: Verifier que dbt demarre
+        run: docker run --rm mmi-dbt:ci --version
+      - name: Afficher la taille de l image
+        run: docker images mmi-dbt:ci
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+      - name: Construire l image web
+        run: docker build -t mmi-web:ci -f web/Dockerfile .
+      - name: Verifier que l app web s importe
+        run: docker run --rm mmi-web:ci python -c "import sys; sys.path.insert(0, 'web'); import app"
+      - name: Afficher la taille de l image
+        run: docker images mmi-web:ci

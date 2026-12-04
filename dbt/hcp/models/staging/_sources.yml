@@ -1,0 +1,63 @@
+﻿version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: "Donnees brutes issues du scraping - tout en VARCHAR (schema-on-read)."
+    tables:
+
+      - name: raw_ippi
+        description: "IPPI - prix a la production industrielle. Mensuel, maille mois x secteur."
+        columns:
+          - name: periode
+            description: "Periode au format YYYY-MM"
+          - name: code_secteur
+            description: "Code du secteur industriel (cle fiable)"
+          - name: secteur
+            description: "Libelle du secteur"
+          - name: indice
+            description: "Indice des prix (asterisque = valeur provisoire)"
+          - name: variation
+            description: "Variation mensuelle (en %)"
+
+      - name: raw_ipc
+        description: "IPC - prix a la consommation. Mensuel, maille mois x division x ville."
+        columns:
+          - name: periode
+            description: "Periode du communique"
+          - name: division
+            description: "Division de produits"
+          - name: ville
+            description: "Nom de la ville"
+          - name: indice
+            description: "Indice des prix"
+          - name: variation_mensuelle
+            description: "Variation mensuelle (en %)"
+
+      - name: raw_ipi
+        description: "IPI - production industrielle."
+        columns:
+          - name: periode
+            description: "Periode du communique"
+          - name: secteur
+            description: "Secteur d'activite"
+          - name: indice
+            description: "Indice de production"
+          - name: variation
+            description: "Variation (en %)"
+
+      - name: raw_ice
+        description: "ICE - indices du commerce exterieur. Donnees brutes de l'Indice du Commerce Exterieur, scrapees depuis le site du HCP. Contient les indices trimestriels par flux (import/export) et par groupement de produits."
+        columns:
+          - name: periode
+            description: "Periode au format AAAATN (ex: 2020T1)"
+          - name: flux
+            description: "Sens du flux commercial : exportation ou importation"
+          - name: type_indice
+            description: "Type d'indice (actuellement constant : valeur_unitaire)"
+          - name: groupement
+            description: "Categorie de produits (alimentation, energie, etc.)"
+          - name: indice
+            description: "Valeur de l'indice, extraite du fichier source"
+          - name: variation
+            description: "Toujours NULL en raw, absent du fichier source HCP. Calculee en staging."

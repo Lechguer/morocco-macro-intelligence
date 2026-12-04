@@ -1,0 +1,9 @@
+hcp:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "/data/hcp.duckdb"
+      schema: raw
+      threads: 4
+      

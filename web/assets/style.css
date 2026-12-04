@@ -1,0 +1,244 @@
+/* ==========================================================================
+   Moroccan Macro-Economic Intelligence Platform
+   Identite : les deux series du projet donnent les couleurs.
+   - safran  = prix a la consommation (IPC)
+   - petrole = prix a la production (IPPI)
+   ========================================================================== */
+
+:root{
+  --paper:   #F3F5F2;
+  --surface: #FFFFFF;
+  --ink:     #1B2B2E;
+  --ink-soft:#56676A;
+  --rule:    #D6DDDA;
+  --rule-soft:#E6EBE8;
+
+  --cpi:     #B27C00;   /* IPC, consommation */
+  --cpi-text:#8A5F00;
+  --cpi-tint:#F6EDD6;
+  --ppi:     #1F6B73;   /* IPPI, production */
+  --ppi-tint:#DCEBEC;
+
+  --up:      #A13A2B;   /* hausse des prix */
+  --up-tint: #F5DFDA;
+  --down:    #2E6B4C;   /* baisse des prix */
+  --down-tint:#DCEBE1;
+
+  --serif: 'Literata', Georgia, serif;
+  --sans:  'Public Sans', system-ui, sans-serif;
+  --radius: 6px;
+}
+
+*{ box-sizing:border-box; }
+html, body{ margin:0; padding:0; max-width:100%; overflow-x:hidden; }
+body{
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3{ font-family: var(--serif); font-weight: 600; color: var(--ink); }
+a{ color: var(--ppi); }
+:focus-visible{ outline: 2px solid var(--cpi); outline-offset: 2px; }
+
+/* ---------- En-tete ---------- */
+header{
+  background: var(--ink);
+  color: #fff;
+  padding: 0 40px;
+}
+.header-top{
+  max-width: 1180px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  min-height: 64px;
+}
+.brand{ display:flex; align-items:center; gap: 14px; min-width: 0; }
+.brand-mark{ display:flex; gap: 3px; align-items: flex-end; height: 22px; }
+.brand-mark span{ width: 5px; border-radius: 1px; }
+.brand-mark .b1{ height: 12px; background: var(--ppi); }
+.brand-mark .b2{ height: 22px; background: var(--cpi); }
+.brand-mark .b3{ height: 16px; background: var(--ppi); }
+.brand-text .k2{ font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.2; }
+.brand-text .k1{ font-size: 12.5px; color: rgba(255,255,255,0.66); }
+
+.nav-tabs{ display:flex; gap: 2px; }
+.nav-tabs .nav-link{
+  color: rgba(255,255,255,0.72);
+  text-decoration: none;
+  font-size: 14px; font-weight: 600;
+  padding: 21px 14px 19px;
+  border-bottom: 3px solid transparent;
+  transition: color .15s ease, border-color .15s ease;
+  white-space: nowrap;
+}
+.nav-tabs .nav-link:hover{ color: #fff; }
+.nav-tabs .nav-link.active{ color: #fff; border-bottom-color: var(--cpi); }
+
+/* ---------- Mise en page ---------- */
+main{ max-width: 1180px; margin: 0 auto; padding: 40px 40px 64px; }
+
+.view-head{
+  display:flex; justify-content:space-between; align-items:flex-end;
+  gap: 24px; flex-wrap: wrap; margin-bottom: 28px;
+}
+.view-head h1{
+  font-size: 34px; line-height: 1.15; letter-spacing: -0.015em;
+  margin: 0 0 10px; max-width: 22em;
+}
+.view-head p{ margin: 0; color: var(--ink-soft); font-size: 15.5px; max-width: 62ch; }
+
+.section-title{
+  font-family: var(--serif); font-size: 20px; font-weight: 600;
+  margin: 40px 0 6px;
+}
+.section-lede{ color: var(--ink-soft); margin: 0 0 16px; max-width: 70ch; }
+
+/* ---------- Filtres ---------- */
+.filters{ display:flex; gap: 8px; align-items:center; flex-wrap: wrap; }
+.filters select, .filters .pill, .filtre-annees-wrap .Select-control{
+  font-family: var(--sans); font-size: 13.5px; font-weight: 600;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: 7px 12px; cursor: pointer;
+}
+.filters .pill{ user-select:none; }
+.filters .pill:hover{ border-color: var(--ink-soft); }
+.filters .pill.on{ background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* ---------- Panneaux ---------- */
+.grid-2{ display:grid; grid-template-columns: 1.5fr 1fr; gap: 20px; margin-bottom: 20px; align-items: stretch; }
+.panel{
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+.grid-2 .panel{ display:flex; flex-direction:column; }
+.grid-2 .panel > div:last-child{ flex: 1; }
+.panel h3{ font-size: 17px; margin: 0 0 4px; }
+.panel .sub{ font-size: 13.5px; color: var(--ink-soft); margin: 0 0 14px; }
+
+/* ---------- Chiffres cles ---------- */
+.kpi-row{
+  display:grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
+  margin-bottom: 28px;
+}
+.kpi2{
+  padding: 18px 20px 16px;
+  border-left: 1px solid var(--rule);
+  display:flex; flex-direction:column;
+}
+.kpi2:first-child{ border-left: none; padding-left: 0; }
+.kpi2-top{ margin-bottom: 6px; }
+.kpi2-icon:empty{ display:none; }
+.kpi2-label{ font-size: 13.5px; color: var(--ink-soft); font-weight: 600; }
+.kpi2-value{ font-family: var(--serif); font-size: 30px; font-weight: 600; line-height: 1.15; }
+.kpi2-trend{ font-size: 13px; font-weight: 600; margin-top: 4px; }
+.kpi2-trend.up{ color: var(--up); }
+.kpi2-trend.down{ color: var(--down); }
+.kpi2-trend-sub{ font-weight: 500; color: var(--ink-soft); margin-left: 4px; }
+.kpi2-spark{ width:100%; height: 26px; margin-top: 10px; display:block; }
+.kpi2-updated{ font-size: 12px; color: var(--ink-soft); margin-top: auto; padding-top: 8px; }
+
+/* ---------- Encadres ---------- */
+.summary-box, .note{
+  display:flex; gap: 14px; align-items:flex-start;
+  background: var(--surface);
+  border-left: 3px solid var(--cpi);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 14px 18px; margin-bottom: 24px;
+  font-size: 14.5px; line-height: 1.6;
+}
+.summary-box p{ margin: 0; }
+.summary-box b, .note b{ font-weight: 700; }
+.summary-icon:empty{ display:none; }
+.methodo{ font-size: 13px; color: var(--ink-soft); margin-top: 14px; max-width: 80ch; }
+
+/* ---------- Tableaux ---------- */
+table.hcp{ width:100%; border-collapse: collapse; font-size: 14px; }
+table.hcp th{
+  text-align:left; font-size: 12.5px; font-weight: 600; color: var(--ink-soft);
+  padding: 8px 10px; border-bottom: 1px solid var(--rule);
+}
+table.hcp td{ padding: 10px; border-bottom: 1px solid var(--rule-soft); vertical-align: middle; overflow-wrap: break-word; }
+table.hcp tr:last-child td{ border-bottom: none; }
+.tag{ display:inline-block; white-space: nowrap; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.tag.pos{ background: var(--up-tint); color: var(--up); }
+.tag.neg{ background: var(--ppi-tint); color: var(--ppi); }
+
+/* ---------- Alertes ---------- */
+.alerts-row{ display:grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+.alert-card{
+  display:flex; gap: 12px; align-items:flex-start;
+  background: var(--surface); border: 1px solid var(--rule);
+  border-radius: var(--radius); padding: 16px 18px;
+}
+.alert-card .alert-icon{
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  display:flex; align-items:center; justify-content:center; font-weight: 700;
+}
+.alert-card.warn .alert-icon{ background: var(--up-tint); color: var(--up); }
+.alert-card.ok .alert-icon{ background: var(--down-tint); color: var(--down); }
+.alert-title{ font-weight: 700; font-size: 14.5px; }
+.alert-cat{ font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+.alert-val{ font-weight: 700; font-size: 15px; margin-top: 4px; }
+.alert-impact{
+  font-size: 12px; font-weight: 700; background: var(--up-tint); color: var(--up);
+  padding: 1px 8px; border-radius: 999px; margin-left: 8px;
+}
+
+/* ---------- Page Inflation : classements ---------- */
+.rank-list{ list-style: none; margin: 0; padding: 0; }
+.rank-list li{
+  display:grid; grid-template-columns: minmax(0, 1.4fr) 1fr 4.5em; gap: 12px; align-items:center;
+  padding: 7px 0; border-bottom: 1px solid var(--rule-soft); font-size: 14px;
+}
+.rank-list li:last-child{ border-bottom: none; }
+.rank-name{ line-height: 1.3; }
+.rank-track{ position: relative; height: 8px; }
+.rank-track::before{ content:""; position:absolute; left: 50%; top: -4px; bottom: -4px; width: 1px; background: var(--rule); }
+.rank-bar{ position:absolute; top: 0; height: 8px; border-radius: 1px; }
+.rank-bar.up{ background: var(--cpi); left: 50%; }
+.rank-bar.down{ background: var(--ppi); right: 50%; }
+.rank-val{ text-align: right; font-weight: 700; }
+.rank-val.up{ color: var(--cpi-text); }
+.rank-val.down{ color: var(--ppi); }
+
+/* ---------- Pied de page ---------- */
+footer{
+  max-width: 1180px; margin: 0 auto; padding: 22px 40px 36px;
+  border-top: 1px solid var(--rule); color: var(--ink-soft);
+}
+footer .f1{ font-family: var(--serif); font-weight: 600; color: var(--ink); font-size: 14px; }
+footer .f2{ font-size: 13px; margin-top: 4px; max-width: 80ch; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px){
+  header{ padding: 0 18px; }
+  .header-top{ flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 14px; }
+  .nav-tabs{ overflow-x: auto; width: 100%; }
+  .nav-tabs .nav-link{ padding: 12px 12px 10px; }
+  main{ padding: 28px 16px 48px; }
+  .view-head h1{ font-size: 26px; }
+  .kpi-row{ grid-template-columns: 1fr 1fr; }
+  .kpi2:nth-child(3){ border-left: none; padding-left: 0; }
+  .kpi2:nth-child(n+3){ border-top: 1px solid var(--rule); }
+  .grid-2, .alerts-row{ grid-template-columns: 1fr; }
+  footer{ padding: 20px 16px 32px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; animation: none !important; }
+}
+
+.grid-2.grid-even{ grid-template-columns: 1fr 1fr; }
+.panel + .grid-2{ margin-top: 20px; }
+@media (max-width: 860px){ .grid-2.grid-even{ grid-template-columns: 1fr; } }
+.alert-impact:empty{ display:none; }
+.grid-2 > *{ min-width: 0; }
+.page-causalite .grid-2{ grid-template-columns: 1.2fr 1fr; }
+@media (max-width: 860px){ .page-causalite .grid-2{ grid-template-columns: 1fr; } }

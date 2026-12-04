@@ -1,0 +1,11 @@
+#Bibliothèques externes,Celles-ci doivent être installées avec pip
+# Versions figees : une version de duckdb plus recente a change l'API
+# (Relation.fetchone supprime) et cassait l'image web.
+dash==4.5.2
+pandas==3.0.3
+plotly==7.2.0
+duckdb==1.5.4
+numpy==2.5.5
+statsmodels==0.15.0
+scikit-learn==1.9.1
+gunicorn==27.0.1

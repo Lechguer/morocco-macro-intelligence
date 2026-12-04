@@ -1,0 +1,73 @@
+version: 2
+models:
+  - name: mart_causalite
+    description: >
+      Compare IPC, IPPI, IPI et ICE au niveau trimestriel pour identifier
+      les facteurs qui accompagnent l'inflation. IPC et IPPI sont
+      mensuels a la source et sont agreges au trimestre (moyenne) pour
+      rejoindre IPI et ICE, trimestriels. ATTENTION : au 15/07/2026,
+      IPPI ne contient qu'un seul mois de donnees (mai 2026), ce qui
+      limite fortement l'analyse de causalite sur cet indicateur en
+      attendant que l'historique complet soit scrape.
+    columns:
+      - name: annee
+        description: "Annee de la periode trimestrielle"
+        tests:
+          - not_null
+      - name: trimestre
+        description: "Trimestre de la periode (1 a 4)"
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4]
+      - name: indice_ipc
+        description: "IPC national, moyenne mensuelle agregee au trimestre"
+      - name: variation_ipc
+        description: "Variation mensuelle moyenne de l'IPC sur le trimestre"
+      - name: indice_ippi
+        description: "IPPI, moyenne mensuelle agregee au trimestre. Historique limite (voir description du modele)."
+      - name: variation_ippi
+        description: "Variation mensuelle moyenne de l'IPPI sur le trimestre"
+      - name: indice_ipi
+        description: "IPI, moyenne des secteurs, trimestriel a la source"
+      - name: variation_ipi
+        description: "Variation moyenne de l'IPI sur le trimestre"
+      - name: indice_ice
+        description: "Indice ICE global (groupement ice_global), flux exportation uniquement"
+      - name: variation_ice
+        description: "Variation trimestrielle de l'ICE export (calculee en staging)"
+  - name: mart_lag
+    description: >
+      IPC mensuel aligne sur l'IPPI du meme mois et des 6 mois precedents,
+      pour mesurer le delai de transmission des prix a la production vers
+      les prix a la consommation.
+    columns:
+      - name: mois
+        description: "Premier jour du mois. Une ligne par mois."
+        tests:
+          - unique
+          - not_null
+      - name: indice_ipc
+        description: "IPC national du mois"
+        tests:
+          - not_null
+      - name: indice_ippi
+        description: "IPPI (section C) du meme mois"
+        tests:
+          - not_null
+
+  - name: mart_inflation
+    description: "IPC par niveau (national, division, ville) avec l'inflation annuelle calculee et un regime d'inflation."
+    columns:
+      - name: regime_inflation
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['Non disponible', 'Inflation très élevée', 'Inflation élevée', 'Inflation modérée', 'Inflation faible', 'Déflation']
+      - name: type_donnee
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['National (global)', 'Ville', 'Division']

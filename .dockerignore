@@ -1,0 +1,8 @@
+.venv/
+venv/
+.git/
+dbt/hcp/target/
+dbt/hcp/logs/
+__pycache__/
+*.pyc
+.env
