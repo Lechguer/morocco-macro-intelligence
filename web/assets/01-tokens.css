@@ -1,0 +1,66 @@
+/* Design tokens Morocco Macro Intelligence : couleurs, typographie, dimensions, espacements.
+   Valeurs dupliquees cote Python dans components/theme.py : les garder alignees. */
+:root {
+  /* Identite : bleu nuit + rouge marocain */
+  --primary: #0F1B2D;
+  --primary-2: #172840;
+  --primary-3: #22344F;
+  --accent: #C1272D;
+  --accent-strong: #A11F25;   /* liens et textes rouges (contraste AA sur blanc) */
+  --accent-soft: #FBECEC;
+  --bg: #F5F7FA;
+  --surface: #FFFFFF;
+  --text: #0F1B2D;
+  --text-2: #64748B;
+  --muted: #94A3B8;
+  --muted-text: #6B7A90;
+  --border: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --success: #15803D;
+  --success-soft: #E8F5EC;
+  --error: #DC2626;
+  --warning: #D97706;
+  --warning-soft: #FEF5E7;
+  --pos: #1F4E79;          /* hausse : couleur neutre, ni "bonne" ni "mauvaise" */
+  --neg: #B7791F;          /* baisse : couleur neutre */
+
+  /* Alias historiques (utilises par quelques composants) */
+  --navy: var(--primary);
+
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-h1: 26px;
+  --fs-kpi: 30px;
+  --fs-body: 14px;
+  --fs-meta: 12px;
+
+  /* Dimensions de la coquille (reference 1366 x 768) */
+  --sidebar: 224px;
+  --sidebar-collapsed: 64px;
+  --topbar: 56px;
+  --pad: 24px;             /* padding de la zone principale */
+  --gap: 16px;             /* espace entre composants */
+  --hero-h: 128px;
+  --kpi-h: 108px;          /* cible 104-112 px */
+  --chart-card-h: 284px;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px;
+  --radius: 10px;
+  --radius-sm: 6px;
+  --shadow: 0 1px 2px rgba(15, 27, 45, .04);
+  --shadow-hover: 0 6px 18px rgba(15, 27, 45, .08);
+  --ease: 160ms cubic-bezier(.2, .6, .2, 1);
+  --focus: 0 0 0 3px rgba(193, 39, 45, .28);
+}
+
+/* Theme des composants Dash 4 (dropdown, slider, checklist) aligne sur le design system */
+:root {
+  --Dash-Fill-Interactive-Strong: #C1272D;
+  --Dash-Fill-Interactive-Weak: #FBECEC;
+  --Dash-Fill-Primary-Hover: #F1F5F9;
+  --Dash-Fill-Primary-Active: #FBECEC;
+  --Dash-Text-Strong: #0F1B2D;
+  --Dash-Text-Primary: #0F1B2D;
+  --Dash-Text-Weak: #64748B;
+  --Dash-Stroke-Strong: #CBD5E1;
+  --Dash-Stroke-Weak: #E2E8F0;
+}
