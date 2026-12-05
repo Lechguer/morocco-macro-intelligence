@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700" role="img" aria-labelledby="t d">
+<title id="t">Data lifecycle of one value: IPC, March 2026</title>
+<desc id="d">The March 2026 IPC bulletin (IPC_Mars 2026_Fr.docx) is downloaded, parsed into two raw text rows with lineage columns, typed and merged by dbt into one monthly row (index 121.0, +1.2 % on a month, +0.9 % on a year), tested, completed with flagged interpolated months, and displayed in the dashboard.</desc>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+  <path d="M0 0L10 5L0 10z" fill="#64748B"/></marker>
+<marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+  <path d="M0 0L10 5L0 10z" fill="#C1272D"/></marker></defs>
+<rect x="0" y="0" width="1600" height="700" rx="18" fill="#F5F7FA" stroke="#E2E8F0" stroke-width="2" />
+<text x="48" y="62" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#C1272D" text-anchor="start" letter-spacing="2.5">DATA LIFECYCLE</text>
+<text x="48" y="104" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="700" fill="#0F1B2D" text-anchor="start" >One real value, end to end: national IPC, March 2026</text>
+<rect x="48" y="140" width="236" height="330" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="48" y="140" width="236" height="6" rx="2" fill="#C1272D"/>
+<text x="68" y="182" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="1.6">1 · SOURCE</text>
+<text x="68" y="220" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" fill="#0F1B2D" text-anchor="start" >HCP bulletin</text>
+<line x1="68" y1="244" x2="264" y2="244" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="68" y="290" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="15.5" font-weight="500" fill="#334155" text-anchor="start" >IPC_Mars 2026_Fr.docx</text>
+<text x="68" y="336" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >published on hcp.ma</text>
+<text x="68" y="382" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >docx, read from</text>
+<text x="68" y="428" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >the file signature</text>
+<line x1="286" y1="305.0" x2="299" y2="305.0" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="302" y="140" width="236" height="330" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="302" y="140" width="236" height="6" rx="2" fill="#0F1B2D"/>
+<text x="322" y="182" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="1.6">2 · PARSING</text>
+<text x="322" y="220" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" fill="#0F1B2D" text-anchor="start" >Two tables</text>
+<line x1="322" y1="244" x2="518" y2="244" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="322" y="290" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >monthly table</text>
+<text x="322" y="336" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="15.5" font-weight="500" fill="#C1272D" text-anchor="start" >&quot;121.0&quot; &quot;1.2&quot;</text>
+<text x="322" y="382" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >cumulative table</text>
+<text x="322" y="428" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="15.5" font-weight="500" fill="#C1272D" text-anchor="start" >&quot;121.0&quot; &quot;0.9&quot; &quot;119.9&quot;</text>
+<line x1="540" y1="305.0" x2="553" y2="305.0" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="556" y="140" width="236" height="330" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="556" y="140" width="236" height="6" rx="2" fill="#0F1B2D"/>
+<text x="576" y="182" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="1.6">3 · RAW</text>
+<text x="576" y="220" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" fill="#0F1B2D" text-anchor="start" >raw.raw_ipc</text>
+<line x1="576" y1="244" x2="772" y2="244" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="576" y="290" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >every value as text</text>
+<text x="576" y="336" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="15.5" font-weight="500" fill="#334155" text-anchor="start" >_source_url</text>
+<text x="576" y="382" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="15.5" font-weight="500" fill="#334155" text-anchor="start" >_hash_fichier 4c00…</text>
+<text x="576" y="428" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >manifest: succes</text>
+<line x1="794" y1="305.0" x2="807" y2="305.0" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="810" y="140" width="236" height="330" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="810" y="140" width="236" height="6" rx="2" fill="#0F1B2D"/>
+<text x="830" y="182" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="1.6">4 · DBT</text>
+<text x="830" y="220" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" fill="#0F1B2D" text-anchor="start" >int_ipc_mensuel</text>
+<line x1="830" y1="244" x2="1026" y2="244" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="830" y="290" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="15.5" font-weight="500" fill="#C1272D" text-anchor="start" >&quot;Mars-2026&quot;</text>
+<text x="830" y="336" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="15.5" font-weight="500" fill="#C1272D" text-anchor="start" >→ 2026-03-01</text>
+<text x="830" y="382" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >2 rows → 1 row</text>
+<text x="830" y="428" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="15.5" font-weight="500" fill="#C1272D" text-anchor="start" >121.0 +1.2% +0.9%</text>
+<line x1="1048" y1="305.0" x2="1061" y2="305.0" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1064" y="140" width="236" height="330" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="1064" y="140" width="236" height="6" rx="2" fill="#0F1B2D"/>
+<text x="1084" y="182" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="1.6">5 · VALIDATION</text>
+<text x="1084" y="220" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" fill="#0F1B2D" text-anchor="start" >Tests and gaps</text>
+<line x1="1084" y1="244" x2="1280" y2="244" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="1084" y="290" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >mois unique,</text>
+<text x="1084" y="336" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >indice_ipc not null</text>
+<text x="1084" y="382" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >10/79 months missing</text>
+<text x="1084" y="428" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >interpolated, flagged</text>
+<line x1="1302" y1="305.0" x2="1315" y2="305.0" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1318" y="140" width="236" height="330" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="1318" y="140" width="236" height="6" rx="2" fill="#C1272D"/>
+<text x="1338" y="182" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="1.6">6 · DASHBOARD</text>
+<text x="1338" y="220" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" fill="#0F1B2D" text-anchor="start" >Dashboard</text>
+<line x1="1338" y1="244" x2="1534" y2="244" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="1338" y="290" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >solid = observed</text>
+<text x="1338" y="336" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >dotted = interpolated</text>
+<text x="1338" y="382" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >Pipeline page links</text>
+<text x="1338" y="428" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >each source file</text>
+<rect x="48" y="510" width="1504" height="150" rx="14" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="1.5" />
+<text x="78" y="554" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#94A3B8" text-anchor="start" letter-spacing="1.8">TRACEABILITY</text>
+<text x="78" y="594" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="500" fill="#FFFFFF" text-anchor="start" >Every raw row keeps its origin: source URL, file name, SHA-256 hash, format, publication period and ingestion time.</text>
+<text x="78" y="628" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="400" fill="#CBD5E1" text-anchor="start" >A bulletin already ingested with success is skipped on the next run; a failed one is retried. Nothing is guessed before dbt.</text>
+</svg>

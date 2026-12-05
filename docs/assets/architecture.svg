@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="840" viewBox="0 0 1600 840" role="img" aria-labelledby="t d">
+<title id="t">Morocco Macro Intelligence data architecture</title>
+<desc id="d">HCP bulletins are scraped by Python, stored as raw text in DuckDB, modelled by dbt (staging, intermediate, marts), analysed with statsmodels and shown in a Dash/Plotly dashboard. Dagster orchestrates ingestion, dbt and the web refresh; the analysis script is run by hand. pytest, dbt tests, Docker Compose and GitHub Actions cover testing and delivery.</desc>
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+  <path d="M0 0L10 5L0 10z" fill="#64748B"/></marker>
+<marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+  <path d="M0 0L10 5L0 10z" fill="#C1272D"/></marker></defs>
+<rect x="0" y="0" width="1600" height="840" rx="18" fill="#F5F7FA" stroke="#E2E8F0" stroke-width="2" />
+<text x="48" y="62" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#C1272D" text-anchor="start" letter-spacing="2.5">DATA ARCHITECTURE</text>
+<text x="48" y="104" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="32" font-weight="700" fill="#0F1B2D" text-anchor="start" >From HCP publications to an interactive dashboard</text>
+<rect x="250" y="136" width="1304" height="76" rx="12" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="1.5" />
+<text x="276" y="170" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start" >Dagster</text>
+<text x="276" y="196" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="15" font-weight="400" fill="#94A3B8" text-anchor="start" >orchestration/definitions.py</text>
+<text x="578" y="181" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="16" font-weight="500" fill="#E2E8F0" text-anchor="start" >raw_database_init → raw_ipc · raw_ippi · raw_ipi · raw_ice → hcp_dbt_assets → web_app_refresh</text>
+<rect x="48" y="262" width="236" height="310" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="48" y="262" width="236" height="6" rx="2" fill="#C1272D"/>
+<text x="68" y="304" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="1.8">SOURCE</text>
+<text x="68" y="342" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#0F1B2D" text-anchor="start" >HCP website</text>
+<text x="68" y="370" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="16" font-weight="500" fill="#64748B" text-anchor="start" >hcp.ma</text>
+<line x1="68" y1="390" x2="264" y2="390" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="68" y="428" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >IPC · IPPI · IPI</text>
+<text x="68" y="466" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >.docx and .pdf</text>
+<text x="68" y="504" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >ICE in .xlsx</text>
+<text x="68" y="542" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >177 bulletins</text>
+<line x1="286" y1="417.0" x2="299" y2="417.0" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="302" y="262" width="236" height="310" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="302" y="262" width="236" height="6" rx="2" fill="#0F1B2D"/>
+<text x="322" y="304" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="1.8">INGESTION</text>
+<text x="322" y="342" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#0F1B2D" text-anchor="start" >Python</text>
+<text x="322" y="370" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="16" font-weight="500" fill="#64748B" text-anchor="start" >scraping/</text>
+<line x1="322" y1="390" x2="518" y2="390" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="322" y="428" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >one per indicator</text>
+<text x="322" y="466" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >format by signature</text>
+<text x="322" y="504" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >new bulletins only</text>
+<text x="322" y="542" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >--full to rescrape</text>
+<line x1="540" y1="417.0" x2="553" y2="417.0" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="556" y="262" width="236" height="310" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="556" y="262" width="236" height="6" rx="2" fill="#0F1B2D"/>
+<text x="576" y="304" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="1.8">RAW STORAGE</text>
+<text x="576" y="342" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#0F1B2D" text-anchor="start" >DuckDB</text>
+<text x="576" y="370" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="16" font-weight="500" fill="#C1272D" text-anchor="start" >schema raw</text>
+<line x1="576" y1="390" x2="772" y2="390" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="576" y="428" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >values as text</text>
+<text x="576" y="466" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >lineage columns</text>
+<text x="576" y="504" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >SHA-256 per file</text>
+<text x="576" y="542" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >ingestion manifest</text>
+<line x1="794" y1="417.0" x2="807" y2="417.0" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="810" y="262" width="236" height="310" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="810" y="262" width="236" height="6" rx="2" fill="#0F1B2D"/>
+<text x="830" y="304" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="1.8">TRANSFORM</text>
+<text x="830" y="342" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#0F1B2D" text-anchor="start" >dbt</text>
+<text x="830" y="370" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="16" font-weight="500" fill="#C1272D" text-anchor="start" >dbt/hcp/</text>
+<line x1="830" y1="390" x2="1026" y2="390" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="830" y="428" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >staging: 4 views</text>
+<text x="830" y="466" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >intermediate: 4 views</text>
+<text x="830" y="504" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >marts: 3 tables</text>
+<text x="830" y="542" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >25 data tests</text>
+<line x1="1048" y1="417.0" x2="1061" y2="417.0" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1064" y="262" width="236" height="310" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="1064" y="262" width="236" height="6" rx="2" fill="#0F1B2D"/>
+<text x="1084" y="304" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="1.8">ANALYTICS</text>
+<text x="1084" y="342" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#0F1B2D" text-anchor="start" >statsmodels</text>
+<text x="1084" y="370" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="16" font-weight="500" fill="#64748B" text-anchor="start" >analysis/</text>
+<line x1="1084" y1="390" x2="1280" y2="390" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="1084" y="428" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >correlation by lag</text>
+<text x="1084" y="466" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >Granger</text>
+<text x="1084" y="504" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >Toda-Yamamoto</text>
+<text x="1084" y="542" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >→ JSON for the app</text>
+<line x1="1302" y1="417.0" x2="1315" y2="417.0" stroke="#64748B" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="1318" y="262" width="236" height="310" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="1318" y="262" width="236" height="6" rx="2" fill="#C1272D"/>
+<text x="1338" y="304" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="1.8">DASHBOARD</text>
+<text x="1338" y="342" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="700" fill="#0F1B2D" text-anchor="start" >Dash · Plotly</text>
+<text x="1338" y="370" font-family="'JetBrains Mono', Consolas, 'SFMono-Regular', Menlo, monospace" font-size="16" font-weight="500" fill="#64748B" text-anchor="start" >web/ · :8050</text>
+<line x1="1338" y1="390" x2="1534" y2="390" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="1338" y="428" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >12 pages</text>
+<text x="1338" y="466" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >indicators, explorer</text>
+<text x="1338" y="504" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >analyses, quality</text>
+<text x="1338" y="542" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#334155" text-anchor="start" >CSV export</text>
+<line x1="420.0" y1="212" x2="420.0" y2="258" stroke="#C1272D" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrRed)"/>
+<line x1="674.0" y1="212" x2="674.0" y2="258" stroke="#C1272D" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrRed)"/>
+<line x1="928.0" y1="212" x2="928.0" y2="258" stroke="#C1272D" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrRed)"/>
+<line x1="1436.0" y1="212" x2="1436.0" y2="258" stroke="#C1272D" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrRed)"/>
+<text x="1182.0" y="244" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="500" fill="#64748B" text-anchor="middle" >run by hand, not by Dagster</text>
+<text x="48" y="624" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="1.8">QUALITY AND DELIVERY</text>
+<rect x="48" y="644" width="490" height="68" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="70" y="686" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#0F1B2D" text-anchor="start" >pytest</text>
+<text x="166" y="686" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#64748B" text-anchor="start" >30 parser unit tests, no network</text>
+<rect x="556" y="644" width="490" height="68" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="578" y="686" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#0F1B2D" text-anchor="start" >dbt tests</text>
+<text x="702" y="686" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#64748B" text-anchor="start" >not_null · unique · accepted_values</text>
+<rect x="1064" y="644" width="488" height="68" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="1086" y="686" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#0F1B2D" text-anchor="start" >Docker Compose</text>
+<text x="1272" y="686" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#64748B" text-anchor="start" >scraping → dbt build → web</text>
+<rect x="48" y="728" width="1504" height="68" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="70" y="770" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#0F1B2D" text-anchor="start" >GitHub Actions</text>
+<text x="256" y="770" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="400" fill="#64748B" text-anchor="start" >on push to main and on pull requests: pytest, then build and smoke-test the scraping, dbt and web images</text>
+</svg>
