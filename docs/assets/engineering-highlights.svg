@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="660" viewBox="0 0 1200 660" role="img" aria-labelledby="t d"><title id="t">Engineering highlights</title><desc id="d">Incremental ingestion, multi-format parsing, schema changes, data quality, data lineage, orchestration, reproducibility and automated testing, each with the file that implements it.</desc><defs>
+<marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C1272D"/></marker>
+<marker id="n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F1B2D"/></marker>
+</defs><rect x="1" y="1" width="1198" height="658" rx="16" fill="#F5F7FA" stroke="#E2E8F0" stroke-width="1.5" /><text x="40" y="48" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#C1272D" text-anchor="start" letter-spacing="2">ENGINEERING HIGHLIGHTS</text>
+<text x="40" y="84" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="700" fill="#0F1B2D" text-anchor="start" >Problems solved, and where in the code</text>
+<rect x="40" y="128" width="265" height="230" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="60" y="148" width="44" height="44" rx="10" fill="#FBEAEA" stroke="none" stroke-width="0" /><g transform="translate(70.0 158.0) scale(1.0000)" fill="none" stroke="#C1272D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5 M4.5 3v4h4 M4 13a8 8 0 0 0 14.6 4.5 M19.5 21v-4h-4"/></g>
+<rect x="150" y="158" width="135" height="24" rx="12" fill="#FBEAEA" stroke="none" stroke-width="0" />
+<text x="217.5" y="175" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="600" fill="#C1272D" text-anchor="middle" >ICE: full refresh</text>
+<text x="60" y="224" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#0F1B2D" text-anchor="start" >Incremental ingestion</text>
+<text x="60" y="250" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#64748B" text-anchor="start" >Rescraping everything is slow</text>
+<text x="60" y="278" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >Manifest of ingested files;</text>
+<text x="60" y="299" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >stop at first known page.</text>
+<line x1="60" y1="316" x2="285" y2="316" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="60" y="340" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="500" fill="#C1272D" text-anchor="start" >common/data_lake.py</text>
+<rect x="325" y="128" width="265" height="230" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="345" y="148" width="44" height="44" rx="10" fill="#E9EEF5" stroke="none" stroke-width="0" /><g transform="translate(355.0 158.0) scale(1.0000)" fill="none" stroke="#0F1B2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8l4.5 4.5v14.5H6z M14 2.5V7h4.5 M9 12h6.5 M9 15.5h6.5 M9 19h4"/></g>
+<text x="345" y="224" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#0F1B2D" text-anchor="start" >Multi-format parsing</text>
+<text x="345" y="250" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#64748B" text-anchor="start" >.docx, .pdf, .xlsx, one .doc</text>
+<text x="345" y="278" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >Reader chosen from the</text>
+<text x="345" y="299" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >file signature.</text>
+<line x1="345" y1="316" x2="570" y2="316" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="345" y="340" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="500" fill="#0F1B2D" text-anchor="start" >ipc/ · ipi/ · ippi/</text>
+<rect x="610" y="128" width="265" height="230" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="630" y="148" width="44" height="44" rx="10" fill="#FBEAEA" stroke="none" stroke-width="0" /><g transform="translate(640.0 158.0) scale(1.0000)" fill="none" stroke="#C1272D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14 M14.5 4.5L18 8l-3.5 3.5 M20 16H6 M9.5 12.5L6 16l3.5 3.5"/></g>
+<text x="630" y="224" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#0F1B2D" text-anchor="start" >Schema changes</text>
+<text x="630" y="250" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#64748B" text-anchor="start" >PDF since 2026, label drift</text>
+<text x="630" y="278" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >Both formats parsed; labels</text>
+<text x="630" y="299" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >normalized in stg_ipc.</text>
+<line x1="630" y1="316" x2="855" y2="316" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="630" y="340" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="500" fill="#C1272D" text-anchor="start" >staging/stg_ipc.sql</text>
+<rect x="895" y="128" width="265" height="230" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="915" y="148" width="44" height="44" rx="10" fill="#E9EEF5" stroke="none" stroke-width="0" /><g transform="translate(925.0 158.0) scale(1.0000)" fill="none" stroke="#0F1B2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10.5-4.6-1.9-8-5.5-8-10.5v-6z M8.5 12l2.5 2.5 4.8-5"/></g>
+<text x="915" y="224" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#0F1B2D" text-anchor="start" >Data quality</text>
+<text x="915" y="250" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#64748B" text-anchor="start" >Gaps, commas, provisional *</text>
+<text x="915" y="278" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >TRY_CAST typing; missing</text>
+<text x="915" y="299" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >months interpolated, flagged.</text>
+<line x1="915" y1="316" x2="1140" y2="316" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="915" y="340" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="500" fill="#0F1B2D" text-anchor="start" >web/components/data.py</text>
+<rect x="40" y="378" width="265" height="230" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="60" y="398" width="44" height="44" rx="10" fill="#FBEAEA" stroke="none" stroke-width="0" /><g transform="translate(70.0 408.0) scale(1.0000)" fill="none" stroke="#C1272D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2 M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/></g>
+<text x="60" y="474" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#0F1B2D" text-anchor="start" >Data lineage</text>
+<text x="60" y="500" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#64748B" text-anchor="start" >Every number must be traced</text>
+<text x="60" y="528" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >URL, file, SHA-256, format,</text>
+<text x="60" y="549" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >period, time on every row.</text>
+<line x1="60" y1="566" x2="285" y2="566" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="60" y="590" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="500" fill="#C1272D" text-anchor="start" >_source_url · _hash_fichier</text>
+<rect x="325" y="378" width="265" height="230" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="345" y="398" width="44" height="44" rx="10" fill="#E9EEF5" stroke="none" stroke-width="0" /><g transform="translate(355.0 408.0) scale(1.0000)" fill="none" stroke="#0F1B2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6a2.5 2.5 0 1 0 0.01 0z M5 15.5a2.5 2.5 0 1 0 0.01 0z M19 10.5a2.5 2.5 0 1 0 0.01 0z M7.4 7.6l9.2 4 M7.4 16.4l9.2-3.6"/></g>
+<text x="345" y="474" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#0F1B2D" text-anchor="start" >Orchestration</text>
+<text x="345" y="500" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#64748B" text-anchor="start" >Steps depend on each other</text>
+<text x="345" y="528" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >Dagster assets: raw → dbt</text>
+<text x="345" y="549" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >build → web refresh.</text>
+<line x1="345" y1="566" x2="570" y2="566" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="345" y="590" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="500" fill="#0F1B2D" text-anchor="start" >orchestration/definitions.py</text>
+<rect x="610" y="378" width="265" height="230" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="630" y="398" width="44" height="44" rx="10" fill="#FBEAEA" stroke="none" stroke-width="0" /><g transform="translate(640.0 408.0) scale(1.0000)" fill="none" stroke="#C1272D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8.5 4.7v9.6L12 21.5l-8.5-4.7V7.2z M3.5 7.2l8.5 4.8 8.5-4.8 M12 12v9.5"/></g>
+<text x="630" y="474" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#0F1B2D" text-anchor="start" >Reproducibility</text>
+<text x="630" y="500" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#64748B" text-anchor="start" >Same result on any machine</text>
+<text x="630" y="528" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >Docker Compose, shared</text>
+<text x="630" y="549" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >./data, pinned versions.</text>
+<line x1="630" y1="566" x2="855" y2="566" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="630" y="590" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="500" fill="#C1272D" text-anchor="start" >docker-compose.yml</text>
+<rect x="895" y="378" width="265" height="230" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="915" y="398" width="44" height="44" rx="10" fill="#E9EEF5" stroke="none" stroke-width="0" /><g transform="translate(925.0 408.0) scale(1.0000)" fill="none" stroke="#0F1B2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2.5h6 M10 2.5v6.5L4.6 18.6A2 2 0 0 0 6.4 21.5h11.2a2 2 0 0 0 1.8-2.9L14 9V2.5 M7 15h10"/></g>
+<text x="915" y="474" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="700" fill="#0F1B2D" text-anchor="start" >Automated testing</text>
+<text x="915" y="500" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#64748B" text-anchor="start" >Parsers can break silently</text>
+<text x="915" y="528" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >30 pytest + 25 dbt tests;</text>
+<text x="915" y="549" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >CI on push and pull request.</text>
+<line x1="915" y1="566" x2="1140" y2="566" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="915" y="590" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="12" font-weight="500" fill="#0F1B2D" text-anchor="start" >.github/workflows/docker.yml</text></svg>

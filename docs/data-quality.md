@@ -45,7 +45,7 @@ period is older than 100 days (monthly) or 280 days (quarterly).
 
 ## One value end to end
 
-![Data lifecycle of the national IPC for March 2026](assets/data-lifecycle.svg)
+![Data journey of the national IPC for March 2026](assets/data-journey.svg)
 
 | Step | Real content |
 |---|---|

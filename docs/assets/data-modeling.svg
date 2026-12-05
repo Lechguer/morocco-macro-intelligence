@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="t d"><title id="t">Data modeling layers</title><desc id="d">Raw tables raw_ipc, raw_ippi, raw_ipi, raw_ice feed staging views stg_*, intermediate views int_ipc_mensuel, int_ipc_national, int_ippi_mensuel, int_ipi_trimestriel, and mart tables mart_lag, mart_inflation, mart_causalite. int_ipc_mensuel reads raw_ipc directly.</desc><defs>
+<marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C1272D"/></marker>
+<marker id="n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F1B2D"/></marker>
+</defs><rect x="1" y="1" width="1198" height="798" rx="16" fill="#F5F7FA" stroke="#E2E8F0" stroke-width="1.5" /><text x="40" y="48" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#C1272D" text-anchor="start" letter-spacing="2">DATA MODELING</text>
+<text x="40" y="84" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="700" fill="#0F1B2D" text-anchor="start" >From raw text to analysis tables</text>
+<text x="40" y="112" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#64748B" text-anchor="start" >4 raw tables and 11 dbt models in dbt/hcp/models · ✓ = column tests in dbt</text>
+<rect x="40" y="132" width="250" height="4" rx="2" fill="#C1272D"/>
+<text x="40" y="164" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#0F1B2D" text-anchor="start" >Raw</text>
+<text x="40" y="186" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start" >schema raw · tables</text>
+<rect x="330" y="132" width="250" height="4" rx="2" fill="#0F1B2D"/>
+<text x="330" y="164" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#0F1B2D" text-anchor="start" >Staging</text>
+<text x="330" y="186" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start" >raw_staging · views</text>
+<rect x="620" y="132" width="250" height="4" rx="2" fill="#0F1B2D"/>
+<text x="620" y="164" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#0F1B2D" text-anchor="start" >Intermediate</text>
+<text x="620" y="186" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start" >raw · views</text>
+<rect x="910" y="132" width="250" height="4" rx="2" fill="#0F1B2D"/>
+<text x="910" y="164" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#0F1B2D" text-anchor="start" >Marts</text>
+<text x="910" y="186" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="12.5" font-weight="400" fill="#64748B" text-anchor="start" >raw_mart · tables</text>
+<path d="M292 293.0 C320 293.0 300 293.0 324 293.0" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M292 409.0 C320 409.0 300 409.0 324 409.0" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M292 467.0 C320 467.0 300 467.0 324 467.0" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M292 525.0 C320 525.0 300 525.0 324 525.0" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M582 409.0 C610 409.0 590 409.0 614 409.0" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M582 467.0 C610 467.0 590 467.0 614 467.0" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M582 293.0 C610 293.0 590 351.0 614 351.0" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M582 293.0 L904 293.0" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M872 235.0 C900 235.0 880 235.0 904 235.0" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M872 409.0 C900 409.0 880 235.0 904 235.0" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M872 351.0 C900 351.0 880 409.0 904 409.0" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M872 409.0 C900 409.0 880 409.0 904 409.0" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M872 467.0 C900 467.0 880 409.0 904 409.0" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M582 525.0 L884 525.0 C890 525.0 880 409.0 904 409.0" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M292 293.0 C320 293.0 310 235.0 350 235.0 L614 235.0" fill="none" stroke="#C1272D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#r)"/>
+<text x="455.0" y="255.0" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#C1272D" text-anchor="middle" >reads raw_ipc directly</text>
+<rect x="370" y="218.0" width="170" height="22" rx="4" fill="#F5F7FA" stroke="none" stroke-width="0"  fill-opacity="0"/>
+<rect x="40" y="272" width="250" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="56" y="299" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="start" >raw_ipc</text>
+<rect x="40" y="388" width="250" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="56" y="415" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="start" >raw_ippi</text>
+<rect x="40" y="446" width="250" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="56" y="473" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="start" >raw_ipi</text>
+<rect x="40" y="504" width="250" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="56" y="531" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="start" >raw_ice</text>
+<rect x="330" y="272" width="250" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="346" y="299" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="start" >stg_ipc</text>
+<rect x="330" y="388" width="250" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="346" y="415" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="start" >stg_ippi</text>
+<circle cx="558" cy="409.0" r="10" fill="#FBEAEA"/>
+<g transform="translate(550 401.0) scale(0.6667)" fill="none" stroke="#C1272D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g>
+<rect x="330" y="446" width="250" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="346" y="473" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="start" >stg_ipi</text>
+<rect x="330" y="504" width="250" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="346" y="531" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="start" >stg_ice</text>
+<circle cx="558" cy="525.0" r="10" fill="#FBEAEA"/>
+<g transform="translate(550 517.0) scale(0.6667)" fill="none" stroke="#C1272D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g>
+<rect x="620" y="214" width="250" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="636" y="241" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="start" >int_ipc_mensuel</text>
+<rect x="620" y="330" width="250" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="636" y="357" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="start" >int_ipc_national</text>
+<rect x="620" y="388" width="250" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="636" y="415" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="start" >int_ippi_mensuel</text>
+<circle cx="848" cy="409.0" r="10" fill="#FBEAEA"/>
+<g transform="translate(840 401.0) scale(0.6667)" fill="none" stroke="#C1272D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g>
+<rect x="620" y="446" width="250" height="42" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="636" y="473" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="600" fill="#0F1B2D" text-anchor="start" >int_ipi_trimestriel</text>
+<rect x="910" y="214" width="250" height="42" rx="10" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="1.5" />
+<text x="926" y="241" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="start" >mart_lag</text>
+<circle cx="1138" cy="235.0" r="10" fill="#2A3B55"/>
+<g transform="translate(1130 227.0) scale(0.6667)" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g>
+<rect x="910" y="272" width="250" height="42" rx="10" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="1.5" />
+<text x="926" y="299" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="start" >mart_inflation</text>
+<circle cx="1138" cy="293.0" r="10" fill="#2A3B55"/>
+<g transform="translate(1130 285.0) scale(0.6667)" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g>
+<rect x="910" y="388" width="250" height="42" rx="10" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="1.5" />
+<text x="926" y="415" font-family="'JetBrains Mono', 'SFMono-Regular', Consolas, Menlo, monospace" font-size="14" font-weight="600" fill="#FFFFFF" text-anchor="start" >mart_causalite</text>
+<circle cx="1138" cy="409.0" r="10" fill="#2A3B55"/>
+<g transform="translate(1130 401.0) scale(0.6667)" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g>
+<line x1="40" y1="578" x2="1160" y2="578" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="40" y="614" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="2">IN</text>
+<text x="40" y="636" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >HCP files, via Python</text>
+<text x="330" y="614" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="2">IN</text>
+<text x="330" y="636" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >raw tables</text>
+<text x="620" y="614" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="2">IN</text>
+<text x="620" y="636" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >staging (IPC: raw)</text>
+<text x="910" y="614" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="2">IN</text>
+<text x="910" y="636" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >intermediate models</text>
+<text x="40" y="660" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#C1272D" text-anchor="start" letter-spacing="2">DOES</text>
+<text x="40" y="682" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >store as read + lineage</text>
+<text x="330" y="660" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#C1272D" text-anchor="start" letter-spacing="2">DOES</text>
+<text x="330" y="682" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >TRY_CAST, clean labels</text>
+<text x="620" y="660" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#C1272D" text-anchor="start" letter-spacing="2">DOES</text>
+<text x="620" y="682" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >one row per period</text>
+<text x="910" y="660" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#C1272D" text-anchor="start" letter-spacing="2">DOES</text>
+<text x="910" y="682" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >join, lag, aggregate</text>
+<text x="40" y="706" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="2">OUT</text>
+<text x="40" y="728" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >VARCHAR rows</text>
+<text x="330" y="706" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="2">OUT</text>
+<text x="330" y="728" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >typed rows, flags</text>
+<text x="620" y="706" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="2">OUT</text>
+<text x="620" y="728" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >monthly / quarterly series</text>
+<text x="910" y="706" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11.5" font-weight="700" fill="#64748B" text-anchor="start" letter-spacing="2">OUT</text>
+<text x="910" y="728" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start" >tables for app + analysis</text></svg>

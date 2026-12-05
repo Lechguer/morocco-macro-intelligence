@@ -4,7 +4,7 @@
 
 **Short answer.** Not in a robust way with the data available so far.
 
-![Correlation by lag and causality test p-values](assets/findings.svg)
+![Economic findings: metrics, p-values by lag and verdict](assets/economic-findings.svg)
 
 ## Data
 

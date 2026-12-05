@@ -110,5 +110,5 @@ Plotly theme) lives in `web/components/theme.py` and `web/assets/*.css`.
 ## Documentation assets
 
 - `docs/screenshots/` are captures of the running app (1366 × 768 at 2× scale; mobile at 390 × 844).
-- `docs/assets/` holds the README banner and the diagrams as SVG. The findings chart and the
-  banner curve are drawn from the real data (`donnees_causalite.json` and `int_ipc_mensuel`).
+- `docs/assets/` holds the README hero and diagrams as standalone SVG files. The findings chart, the
+  data journey and the hero curve are drawn from the real data (`donnees_causalite.json`, DuckDB).

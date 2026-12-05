@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-labelledby="t d"><title id="t">Economic findings: IPPI to IPC</title><desc id="d">79 months. Highest correlation 0.22 at 5 months. Granger significant at 0 of 12 lags. Toda-Yamamoto significant in both directions and for 6 of 12 lag choices. Verdict: weak, not robust.</desc><defs>
+<marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#64748B"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C1272D"/></marker>
+<marker id="n" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0F1B2D"/></marker>
+</defs><rect x="1" y="1" width="1198" height="688" rx="16" fill="#F5F7FA" stroke="#E2E8F0" stroke-width="1.5" /><text x="40" y="48" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#C1272D" text-anchor="start" letter-spacing="2">ECONOMIC FINDINGS</text>
+<text x="40" y="84" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="700" fill="#0F1B2D" text-anchor="start" >Can producer prices anticipate consumer inflation?</text>
+<text x="40" y="112" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#64748B" text-anchor="start" >IPPI → IPC · 79 months, 04/2020 – 10/2026 · 10 IPC months interpolated</text>
+<rect x="40" y="136" width="340" height="82" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="40" y="136" width="4" height="82" rx="2" fill="#0F1B2D"/>
+<text x="62" y="180" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#0F1B2D" text-anchor="start" >0.22</text>
+<text x="62" y="204" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#64748B" text-anchor="start" >highest correlation, at a 5-month lag</text>
+<rect x="40" y="230" width="340" height="82" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="40" y="230" width="4" height="82" rx="2" fill="#0F1B2D"/>
+<text x="62" y="274" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#0F1B2D" text-anchor="start" >0 / 12</text>
+<text x="62" y="298" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#64748B" text-anchor="start" >Granger lags significant (min p = 0.10)</text>
+<rect x="40" y="324" width="340" height="82" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="40" y="324" width="4" height="82" rx="2" fill="#C1272D"/>
+<text x="62" y="368" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#C1272D" text-anchor="start" >6 / 12</text>
+<text x="62" y="392" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#64748B" text-anchor="start" >Toda-Yamamoto lag choices significant</text>
+<rect x="40" y="418" width="340" height="82" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<rect x="40" y="418" width="4" height="82" rx="2" fill="#C1272D"/>
+<text x="62" y="462" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="800" fill="#C1272D" text-anchor="start" >both ways</text>
+<text x="62" y="486" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#64748B" text-anchor="start" >TY at p = 12: IPPI → IPC and IPC → IPPI</text>
+<rect x="410" y="136" width="750" height="364" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+<text x="434" y="170" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#0F1B2D" text-anchor="start" >p-value by number of lags</text>
+<text x="434" y="192" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="400" fill="#64748B" text-anchor="start" >Below 0.05 = significant</text>
+<rect x="480" y="433.6" width="640" height="16.4" fill="#C1272D" fill-opacity=".08"/>
+<line x1="480" y1="450.0" x2="1120" y2="450.0" stroke="#E2E8F0" stroke-width="1"/>
+<text x="468" y="455.0" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="end" >0.0</text>
+<line x1="480" y1="384.2857142857143" x2="1120" y2="384.2857142857143" stroke="#E2E8F0" stroke-width="1"/>
+<text x="468" y="389.2857142857143" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="end" >0.2</text>
+<line x1="480" y1="318.57142857142856" x2="1120" y2="318.57142857142856" stroke="#E2E8F0" stroke-width="1"/>
+<text x="468" y="323.57142857142856" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="end" >0.4</text>
+<line x1="480" y1="252.85714285714283" x2="1120" y2="252.85714285714283" stroke="#E2E8F0" stroke-width="1"/>
+<text x="468" y="257.85714285714283" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="end" >0.6</text>
+<line x1="480" y1="433.57142857142856" x2="1120" y2="433.57142857142856" stroke="#C1272D" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="1126" y="438.57142857142856" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#C1272D" text-anchor="start" >0.05</text>
+<path d="M480.0 383.2 L538.2 339.5 L596.4 300.4 L654.5 399.0 L712.7 416.8 L770.9 406.5 L829.1 394.8 L887.3 366.6 L945.5 323.0 L1003.6 340.4 L1061.8 331.2 L1120.0 417.8" fill="none" stroke="#0F1B2D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="480.0" cy="383.2" r="4.5" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="2.5"/>
+<circle cx="538.2" cy="339.5" r="4.5" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="2.5"/>
+<circle cx="596.4" cy="300.4" r="4.5" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="2.5"/>
+<circle cx="654.5" cy="399.0" r="4.5" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="2.5"/>
+<circle cx="712.7" cy="416.8" r="4.5" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="2.5"/>
+<circle cx="770.9" cy="406.5" r="4.5" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="2.5"/>
+<circle cx="829.1" cy="394.8" r="4.5" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="2.5"/>
+<circle cx="887.3" cy="366.6" r="4.5" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="2.5"/>
+<circle cx="945.5" cy="323.0" r="4.5" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="2.5"/>
+<circle cx="1003.6" cy="340.4" r="4.5" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="2.5"/>
+<circle cx="1061.8" cy="331.2" r="4.5" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="2.5"/>
+<circle cx="1120.0" cy="417.8" r="4.5" fill="#FFFFFF" stroke="#0F1B2D" stroke-width="2.5"/>
+<path d="M480.0 319.8 L538.2 264.9 L596.4 245.8 L654.5 436.1 L712.7 359.6 L770.9 433.8 L829.1 401.1 L887.3 437.2 L945.5 435.7 L1003.6 243.0 L1061.8 450.0 L1120.0 450.0" fill="none" stroke="#C1272D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="480.0" cy="319.8" r="4.5" fill="#FFFFFF" stroke="#C1272D" stroke-width="2.5"/>
+<circle cx="538.2" cy="264.9" r="4.5" fill="#FFFFFF" stroke="#C1272D" stroke-width="2.5"/>
+<circle cx="596.4" cy="245.8" r="4.5" fill="#FFFFFF" stroke="#C1272D" stroke-width="2.5"/>
+<circle cx="654.5" cy="436.1" r="4.5" fill="#FFFFFF" stroke="#C1272D" stroke-width="2.5"/>
+<circle cx="712.7" cy="359.6" r="4.5" fill="#FFFFFF" stroke="#C1272D" stroke-width="2.5"/>
+<circle cx="770.9" cy="433.8" r="4.5" fill="#FFFFFF" stroke="#C1272D" stroke-width="2.5"/>
+<circle cx="829.1" cy="401.1" r="4.5" fill="#FFFFFF" stroke="#C1272D" stroke-width="2.5"/>
+<circle cx="887.3" cy="437.2" r="4.5" fill="#FFFFFF" stroke="#C1272D" stroke-width="2.5"/>
+<circle cx="945.5" cy="435.7" r="4.5" fill="#FFFFFF" stroke="#C1272D" stroke-width="2.5"/>
+<circle cx="1003.6" cy="243.0" r="4.5" fill="#FFFFFF" stroke="#C1272D" stroke-width="2.5"/>
+<circle cx="1061.8" cy="450.0" r="4.5" fill="#FFFFFF" stroke="#C1272D" stroke-width="2.5"/>
+<circle cx="1120.0" cy="450.0" r="4.5" fill="#FFFFFF" stroke="#C1272D" stroke-width="2.5"/>
+<text x="480.0" y="474" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="middle" >1</text>
+<text x="538.1818181818182" y="474" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="middle" >2</text>
+<text x="596.3636363636364" y="474" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="middle" >3</text>
+<text x="654.5454545454545" y="474" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="middle" >4</text>
+<text x="712.7272727272727" y="474" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="middle" >5</text>
+<text x="770.9090909090909" y="474" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="middle" >6</text>
+<text x="829.090909090909" y="474" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="middle" >7</text>
+<text x="887.2727272727273" y="474" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="middle" >8</text>
+<text x="945.4545454545455" y="474" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="middle" >9</text>
+<text x="1003.6363636363636" y="474" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="middle" >10</text>
+<text x="1061.8181818181818" y="474" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="middle" >11</text>
+<text x="1120.0" y="474" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="middle" >12</text>
+<text x="800.0" y="496" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#64748B" text-anchor="middle" >lags (months)</text>
+<line x1="860" y1="166" x2="884" y2="166" stroke="#0F1B2D" stroke-width="3"/>
+<text x="892" y="171" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0F1B2D" text-anchor="start" >Granger, monthly changes</text>
+<line x1="860" y1="190" x2="884" y2="190" stroke="#C1272D" stroke-width="3"/>
+<text x="892" y="195" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.5" font-weight="500" fill="#0F1B2D" text-anchor="start" >Toda-Yamamoto, log levels</text>
+<rect x="40" y="524" width="1120" height="128" rx="14" fill="#0F1B2D" stroke="#0F1B2D" stroke-width="1.5" />
+<text x="68" y="562" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2A7A9" text-anchor="start" letter-spacing="2">VERDICT · WEAK, NOT ROBUST</text>
+<text x="68" y="596" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#FFFFFF" text-anchor="start" >No robust transmission from producer to consumer prices in the data so far.</text>
+<text x="68" y="628" font-family="Inter, Manrope, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#CBD5E1" text-anchor="start" >Limits: short history · IPPI = manufacturing section C · interpolated months · Granger measures prediction, not causation.</text></svg>

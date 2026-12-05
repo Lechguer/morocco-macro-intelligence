@@ -1,53 +1,41 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="Morocco Macro Intelligence: from raw economic bulletins to actionable insights. End-to-end data engineering project." width="100%"/>
+  <img src="docs/assets/hero.svg" alt="Morocco Macro Intelligence. Data engineering case study: from raw economic bulletins to actionable insights." width="100%"/>
 </p>
 
 <p align="center">
-An end-to-end data engineering platform that transforms Moroccan macroeconomic publications<br/>
-into structured, reliable and actionable data.
+  <a href="#project-overview">Overview</a> ·
+  <a href="#system-architecture">Architecture</a> ·
+  <a href="#data-journey">Data journey</a> ·
+  <a href="#economic-findings">Findings</a> ·
+  <a href="#quick-start">Quick start</a>
 </p>
 
-<p align="center">
+## Technology stack
+
+<p>
   <img src="https://img.shields.io/badge/Python-3.13-0F1B2D?logo=python&logoColor=white" alt="Python 3.13"/>
   <img src="https://img.shields.io/badge/DuckDB-0F1B2D?logo=duckdb&logoColor=white" alt="DuckDB"/>
   <img src="https://img.shields.io/badge/dbt-0F1B2D?logo=dbt&logoColor=white" alt="dbt"/>
   <img src="https://img.shields.io/badge/Dagster-0F1B2D" alt="Dagster"/>
   <img src="https://img.shields.io/badge/Dash-0F1B2D?logo=plotly&logoColor=white" alt="Dash"/>
   <img src="https://img.shields.io/badge/Plotly-0F1B2D?logo=plotly&logoColor=white" alt="Plotly"/>
+  <img src="https://img.shields.io/badge/statsmodels-0F1B2D" alt="statsmodels"/>
   <img src="https://img.shields.io/badge/Docker-0F1B2D?logo=docker&logoColor=white" alt="Docker"/>
   <img src="https://img.shields.io/badge/GitHub%20Actions-0F1B2D?logo=githubactions&logoColor=white" alt="GitHub Actions"/>
 </p>
 
-<p align="center">
-  <a href="#overview">Overview</a> ·
-  <a href="#architecture">Architecture</a> ·
-  <a href="#dashboard">Dashboard</a> ·
-  <a href="#findings">Findings</a> ·
-  <a href="#quick-start">Quick Start</a>
-</p>
+## Project overview
 
-## Overview
+Morocco's official indicators are published by the Haut-Commissariat au Plan (HCP) as separate
+Word, PDF and Excel bulletins. This project turns them into tested, traceable time series.
 
-**The problem.** Morocco's official economic indicators are published by the Haut-Commissariat au
-Plan (HCP) as separate Word, PDF and Excel bulletins. They are hard to compare over time.
-
-**The solution.** A pipeline that collects every bulletin since 2020, keeps the source of every
-value, models clean time series with dbt and explains them in an interactive dashboard.
-
-**Research question.** Can producer price movements anticipate consumer inflation in Morocco?
+![Problem: fragmented HCP bulletins. Solution: automated, traceable pipeline. Outcome: analysis-ready series and a 12-page dashboard.](docs/assets/project-overview.svg)
 
 ## Dashboard
 
-![Overview page: latest yearly change of the four indicators, trends, inflation by city and data status](docs/screenshots/overview.png)
+![Overview page of the dashboard: latest yearly change of the four indicators, trends, inflation by city and data status](docs/screenshots/overview.png)
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/explorer.png" alt="Data Explorer comparing several series"/><br/><sub><b>Data Explorer</b>: compare up to 6 series</sub></td>
-    <td width="50%"><img src="docs/screenshots/lag.png" alt="Lag analysis between producer and consumer prices"/><br/><sub><b>Analysis</b>: producer → consumer price lag</sub></td>
-  </tr>
-</table>
-
-Interface in French. More captures in [`docs/screenshots/`](docs/screenshots/).
+Interface in French, 12 pages. More captures in [`docs/screenshots/`](docs/screenshots/).
 
 ## Data coverage
 
@@ -56,44 +44,42 @@ Interface in French. More captures in [`docs/screenshots/`](docs/screenshots/).
 | **IPC** | Indice des prix à la consommation | Monthly | Apr 2020 – Oct 2026 |
 | **IPPI** | Indice des prix à la production industrielle, énergétique et minière | Monthly | Jan 2020 – Oct 2026 |
 | **IPI** | Indice de la production industrielle, énergétique et minière | Quarterly | Q2 2022 – Q2 2026 |
-| **ICE** | Indices du commerce extérieur (valeurs unitaires à l'exportation et à l'importation) | Quarterly | Q1 2020 – Q2 2026 |
+| **ICE** | Indices du commerce extérieur (valeurs unitaires) | Quarterly | Q1 2020 – Q2 2026 |
 
-177 bulletins ingested, all public, from [hcp.ma](https://www.hcp.ma/).
+177 public bulletins from [hcp.ma](https://www.hcp.ma/). Details in [data quality](docs/data-quality.md).
 
-## Architecture
+## System architecture
 
-![Data architecture: HCP bulletins, Python scrapers, DuckDB raw storage, dbt staging, intermediate and marts, statsmodels analytics, Dash dashboard, orchestrated by Dagster](docs/assets/architecture.svg)
+![System architecture: HCP website, Python ingestion, DuckDB with raw, staging, intermediate and mart layers built by dbt, analytics and Dash dashboard, orchestrated by Dagster, with pytest, dbt tests, Docker Compose and GitHub Actions](docs/assets/architecture.svg)
 
-![Lifecycle of one real value, the national IPC for March 2026, from bulletin to dashboard](docs/assets/data-lifecycle.svg)
+Dagster runs ingestion, `dbt build` and the web refresh. The analysis script is run by hand.
+→ [Architecture](docs/architecture.md)
+
+## Data journey
+
+![Journey of the national IPC for March 2026: bulletin file, parsed text rows, raw DuckDB rows with lineage, typed dbt row, indicator of +0.9 % year on year, dashboard chart](docs/assets/data-journey.svg)
+
+→ [Ingestion](docs/ingestion.md)
+
+## Data modeling
+
+![dbt lineage from raw tables through staging and intermediate models to the marts mart_lag, mart_inflation and mart_causalite](docs/assets/data-modeling.svg)
+
+→ [Data modeling](docs/data-modeling.md) · [dbt project](dbt/hcp/README.md)
 
 ## Engineering highlights
 
-| Challenge | Engineering solution |
-|---|---|
-| Bulletins in `.docx`, `.pdf` (since 2026), `.xlsx` and one legacy `.doc` | Format detected from the file signature; one reader per format |
-| Rescraping everything is slow and loads the source | Incremental runs from an ingestion manifest; paging stops at the first fully known page; failed files are retried. *Exception: ICE is fully reloaded each run* |
-| Every figure must be traceable | Six lineage columns on every raw row: URL, file, SHA-256 hash, format, period, ingestion time |
-| Decimal commas, provisional markers, label variants | Raw values stored as text; typing and cleaning happen in dbt |
-| One IPC bulletin mixes monthly and yearly changes | `int_ipc_mensuel` merges the two tables into one row per month |
-| Missing months | Decembers recovered from annual bulletins; remaining gaps interpolated, flagged and drawn dotted |
-| Lags across gaps | IPPI shifted on the full calendar before joining the IPC |
-| Reproducibility | Dagster assets, Docker Compose, 30 parser tests, 25 dbt tests, CI image builds |
+![Eight engineering highlights: incremental ingestion, multi-format parsing, schema changes, data quality, data lineage, orchestration, reproducibility and automated testing](docs/assets/engineering-highlights.svg)
 
-## Findings
+Exception: the ICE loader reloads its table in full on every run.
 
-| | |
-|---|---|
-| **Question** | Do producer prices (IPPI) lead consumer prices (IPC)? |
-| **Data** | 79 months, April 2020 – October 2026 (10 IPC months interpolated) |
-| **Correlation** | Weak at every lag from 0 to 12 months (max 0.22 at 5 months) |
-| **Granger** | Not significant at any lag (all p > 0.09) |
-| **Toda-Yamamoto** | Significant in both directions; significant for only 6 of 12 lag choices |
-| **Conclusion** | No robust transmission from producer to consumer prices so far |
-| **Limits** | Short history, IPPI proxied by manufacturing, correlation is not causation |
+## Economic findings
 
-![Correlation by lag and causality test p-values, from analysis/causalite.py](docs/assets/findings.svg)
+![Economic findings: correlation max 0.22 at 5 months, Granger significant at 0 of 12 lags, Toda-Yamamoto significant in both directions and at 6 of 12 lag choices](docs/assets/economic-findings.svg)
 
-Full method: [docs/methodology.md](docs/methodology.md).
+**Can producer prices anticipate consumer inflation?** Not robustly. Over 79 months, Granger
+finds nothing and Toda-Yamamoto is significant in both directions, for only 6 of 12 lag choices.
+→ [Methodology](docs/methodology.md) · [Limitations](docs/limitations.md)
 
 ## Quick start
 
@@ -106,22 +92,19 @@ docker compose up --build
 ```
 
 This scrapes the bulletins, runs `dbt build`, then serves the dashboard at
-<http://localhost:8050>. The database is kept in `./data/`. Local setup, Dagster and tests:
-[docs/development.md](docs/development.md).
+<http://localhost:8050>. Local setup, Dagster and tests: [development guide](docs/development.md).
 
-## Documentation
+## Documentation and contributors
 
 | Document | Content |
 |---|---|
-| [Architecture](docs/architecture.md) | Components, Dagster assets, Docker, CI, Mermaid diagram |
-| [Ingestion](docs/ingestion.md) | Scrapers, raw schema, lineage, incremental logic, formats |
-| [Data modeling](docs/data-modeling.md) | dbt layers, models and modeling choices ([dbt project](dbt/hcp/README.md)) |
-| [Data quality](docs/data-quality.md) | Tests, coverage, missing values, one value end to end |
+| [Architecture](docs/architecture.md) | Components, Dagster assets, Docker, CI |
+| [Ingestion](docs/ingestion.md) | Scrapers, raw schema, lineage, incremental logic |
+| [Data modeling](docs/data-modeling.md) | dbt layers and modeling choices |
+| [Data quality](docs/data-quality.md) | Tests, coverage, missing values |
 | [Methodology](docs/methodology.md) | Lag and causality study |
-| [Limitations](docs/limitations.md) | Known limits of data and pipeline |
-| [Development](docs/development.md) | Setup, commands, project structure |
-
-## Contributors
+| [Limitations](docs/limitations.md) | Known limits |
+| [Development](docs/development.md) | Setup, commands, structure |
 
 | Contributor | Responsibility |
 |---|---|

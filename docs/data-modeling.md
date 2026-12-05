@@ -3,6 +3,8 @@
 The dbt project lives in [`dbt/hcp/`](../dbt/hcp/README.md). It turns the raw text tables into
 typed time series and analysis tables, inside the same DuckDB file.
 
+![dbt layers and lineage](assets/data-modeling.svg)
+
 ## Layers
 
 | Layer | Schema | Materialization | Purpose |
