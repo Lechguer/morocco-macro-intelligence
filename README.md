@@ -112,8 +112,6 @@ This scrapes the bulletins, runs `dbt build`, then serves the dashboard at
 | **Chaimae** | ICE foreign trade indices |
 | **Abdellah** | IPC and IPI scrapers |
 
-Internship project supervised by **Mme Laila**.
-
 > [!NOTE]
 > Independent project, not affiliated with the HCP. It uses public HCP data; if a figure differs,
 > the HCP bulletin is right. Photographs in the interface are AI-generated decorative illustrations.
